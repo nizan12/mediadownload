@@ -989,15 +989,20 @@ export default function DownloaderForm() {
             const processedMedia: Array<{ url: string; thumbnail: string; type?: "image" | "video" }> = []
 
             data.url.data.forEach((item: any) => {
-              const { url: itemUrl, thumbnail: itemThumbnail } = item
-              if (!seenUrls.has(itemUrl) && !seenThumbnails.has(itemThumbnail)) {
-                seenUrls.add(itemUrl)
-                seenThumbnails.add(itemThumbnail)
+              const { url: itemUrl, thumbnail: itemThumbnail, type: itemType } = item
+              const dupUrl = Boolean(itemUrl && seenUrls.has(itemUrl))
+              const dupThumb = Boolean(itemThumbnail && seenThumbnails.has(itemThumbnail))
+              if (!dupUrl && !dupThumb) {
+                if (itemUrl) seenUrls.add(itemUrl)
+                if (itemThumbnail) seenThumbnails.add(itemThumbnail)
+
+                const normalizedType = itemType === "video" || itemType === "image" ? itemType : undefined
 
                 if (itemUrl) {
                   processedMedia.push({
                     url: itemUrl,
                     thumbnail: itemThumbnail || "",
+                    type: normalizedType,
                   })
                 } else if (itemThumbnail) {
                   processedMedia.push({
@@ -1014,15 +1019,15 @@ export default function DownloaderForm() {
                 type: "media-collection",
                 url: processedMedia[0].url,
                 thumbnail: processedMedia[0].thumbnail,
-                title: "Postingan Instagram",
+                title: data.title || "Postingan Instagram",
                 mixedMedia: processedMedia,
               }
             } else if (processedMedia.length === 1) {
               result = {
-                type: "unknown",
+                type: processedMedia[0].type || "unknown",
                 url: processedMedia[0].url,
                 thumbnail: processedMedia[0].thumbnail,
-                title: "Konten Instagram",
+                title: data.title || "Konten Instagram",
               }
             } else {
               throw new Error("Tidak ada media yang ditemukan pada tautan Instagram ini.")
