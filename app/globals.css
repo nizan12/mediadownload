@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 20% 96%;
+    --foreground: 60 4% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 60 4% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 60 4% 9%;
+    --primary: 165 76% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 14% 91%;
+    --secondary-foreground: 60 4% 12%;
+    --muted: 45 14% 92%;
+    --muted-foreground: 51 4% 34%;
+    --accent: 165 32% 92%;
+    --accent-foreground: 165 76% 20%;
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 48 14% 86%;
+    --input: 48 12% 78%;
+    --ring: 165 76% 25%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 90 6% 7%;
+    --foreground: 50 18% 94%;
+    --card: 100 6% 10%;
+    --card-foreground: 50 18% 94%;
+    --popover: 100 6% 10%;
+    --popover-foreground: 50 18% 94%;
+    --primary: 164 66% 50%;
+    --primary-foreground: 160 40% 7%;
+    --secondary: 96 6% 16%;
+    --secondary-foreground: 50 18% 94%;
+    --muted: 96 6% 15%;
+    --muted-foreground: 48 6% 64%;
+    --accent: 164 30% 16%;
+    --accent-foreground: 164 66% 72%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 96 5% 20%;
+    --input: 96 5% 26%;
+    --ring: 164 66% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Prevent zoom on input focus on iOS while allowing user pinch-zoom */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="url"],
+  input[type="email"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
